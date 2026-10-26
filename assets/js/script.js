@@ -200,42 +200,76 @@ function showToast(message) {
 // POST feedback form submission
 document.addEventListener("DOMContentLoaded", function () {
   const feedbackForm = document.getElementById("feedbackForm");
-  if (feedbackForm) {
-    feedbackForm.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const formData = new FormData(e.target);
-      const data = {
-        name: formData.get('name') || '',
-        email: formData.get('email') || '',
-        phone: formData.get('phone') || '',
-        comments: formData.get('comments') || ''
-      };
-      
-      try {
-        const response = await fetch(FEEDBACK_API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        
-        if (response.ok) {
-          const result = await response.json();
-          showToast('Feedback submitted successfully!');
-          e.target.reset();
-          // Reload feedback list after submission
-          loadFeedbackData({ refresh: true });
-        } else {
-          const errorText = await response.text();
-          console.error('[Feedback] Error:', response.status, errorText);
-          showToast('Failed to submit feedback. Please try again.');
-        }
-      } catch (error) {
-        console.error('[Feedback] Error submitting feedback:', error);
-        showToast('An error occurred. Please try again later.');
+  if (!feedbackForm) return;
+
+  const submitButton = feedbackForm.querySelector('[type="submit"]');
+  let isSubmitting = false;
+
+  feedbackForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    // Prevent duplicate submissions while the current request is in progress.
+    if (isSubmitting) return;
+    isSubmitting = true;
+
+    const formData = new FormData(feedbackForm);
+    const data = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      comments: String(formData.get("comments") || "").trim()
+    };
+
+    const originalButtonText = submitButton?.textContent;
+    const startedAt = performance.now();
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+    }
+
+    try {
+      const response = await fetch(FEEDBACK_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+
+      console.info(
+        `[Feedback] POST response time: ${Math.round(performance.now() - startedAt)} ms`
+      );
+
+      const responseText = await response.text();
+
+      if (!response.ok) {
+        console.error(
+          "[Feedback] POST failed:",
+          response.status,
+          responseText
+        );
+        showToast("Failed to submit feedback. Please try again.");
+        return;
       }
-    });
-  }
+
+      showToast("Feedback submitted successfully!");
+      feedbackForm.reset();
+
+      // Refresh feedback cards in the background after the save succeeds.
+      void loadFeedbackData({ refresh: true, showLoading: false });
+    } catch (error) {
+      console.error("[Feedback] Submission error:", error);
+      showToast("Unable to submit feedback. Please check your connection and try again.");
+    } finally {
+      isSubmitting = false;
+
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText || "Submit";
+      }
+    }
+  });
 });
+
 
 // ======================
 // GET Feedback and Display
@@ -250,49 +284,46 @@ async function loadFeedbackData({
   showLoading = true
 } = {}) {
   const container = document.getElementById("feedbackContainer");
+  if (!container) return null;
 
-  if (!container) return;
-
-  if (!refresh && cachedFeedbacks) {
+  // Re-render cached data immediately unless a refresh was requested.
+  if (!refresh && Array.isArray(cachedFeedbacks)) {
     renderCollaborationCards(cachedFeedbacks);
     renderFeedbackCards(cachedFeedbacks);
-    return;
+    return cachedFeedbacks;
   }
 
+  // Reuse the active request to prevent duplicate GET calls.
   if (feedbackRequest && !refresh) {
-    if (showLoading) {
-      container.innerHTML =
-        '<div class="loading">Loading feedback...</div>';
-    }
-
     return feedbackRequest;
   }
 
+  // Cancel an older request only when an explicit refresh is requested.
   if (refresh) {
-    cachedFeedbacks = undefined;
     feedbackRequestController?.abort();
   }
 
   if (showLoading) {
-    container.innerHTML =
-      '<div class="loading">Loading feedback...</div>';
+    container.innerHTML = '<li class="loading">Loading feedback...</li>';
   }
 
   const controller = new AbortController();
   feedbackRequestController = controller;
 
-  const request = (async () => {
-    const startedAt = performance.now();
+  const startedAt = performance.now();
+  const timeoutId = setTimeout(() => controller.abort(), 15000);
 
+  const request = (async () => {
     try {
       const response = await fetch(FEEDBACK_API_URL, {
         method: "GET",
         signal: controller.signal,
-        cache: "no-store"
+        // Respect the server's cache headers instead of forcing no-store.
+        cache: "default"
       });
 
       console.info(
-        `[Feedback] HTTP response: ${(performance.now() - startedAt).toFixed(0)} ms`
+        `[Feedback] GET response time: ${Math.round(performance.now() - startedAt)} ms`
       );
 
       if (!response.ok) {
@@ -301,30 +332,30 @@ async function loadFeedbackData({
 
       const feedbacks = await response.json();
 
-      console.info(
-        `[Feedback] Total fetch and JSON time: ${(performance.now() - startedAt).toFixed(0)} ms`
-      );
-
       if (!Array.isArray(feedbacks)) {
-        throw new Error("Unexpected feedback response");
+        throw new Error("Unexpected feedback API response; expected an array.");
       }
 
       cachedFeedbacks = feedbacks;
       renderCollaborationCards(feedbacks);
       renderFeedbackCards(feedbacks);
 
+      console.info(
+        `[Feedback] GET total time: ${Math.round(performance.now() - startedAt)} ms; records: ${feedbacks.length}`
+      );
+
       return feedbacks;
     } catch (error) {
-      if (error.name === "AbortError") return;
+      if (error.name === "AbortError") {
+        console.warn("[Feedback] GET request was cancelled or timed out.");
+      } else {
+        console.error("[Feedback] Loading failed:", error);
 
-      console.error("[Feedback] Loading failed:", error);
+        container.innerHTML =
+          '<li class="error">Unable to load feedback. Please try again.</li>';
 
-      container.innerHTML =
-        '<div class="error">Unable to load feedback. Please try again.</div>';
-
-      renderCollaborationStatus(
-        "Unable to load collaboration feedback."
-      );
+        renderCollaborationStatus("Unable to load collaboration feedback.");
+      }
 
       return null;
     }
@@ -332,12 +363,10 @@ async function loadFeedbackData({
 
   feedbackRequest = request;
 
-  const timeout = setTimeout(() => controller.abort(), 15000);
-
   try {
-    await request;
+    return await request;
   } finally {
-    clearTimeout(timeout);
+    clearTimeout(timeoutId);
 
     if (feedbackRequest === request) {
       feedbackRequest = null;
@@ -346,8 +375,10 @@ async function loadFeedbackData({
   }
 }
 
-// Warm the feedback list while visitors browse other sections.
-setTimeout(() => loadFeedbackData({ showLoading: false }), 0);
+// Preload feedback while visitors browse other sections.
+setTimeout(() => {
+  void loadFeedbackData({ showLoading: false });
+}, 0);
 
 const feedbackAvatars = {
   men: [
@@ -401,105 +432,139 @@ function renderCollaborationStatus(message) {
 }
 
 function renderCollaborationCards(feedbacks) {
-  const container = document.getElementById('collaborationTestimonials');
+  const container = document.getElementById("collaborationTestimonials");
   if (!container) return;
+
   container.replaceChildren();
 
   const companyFeedbacks = feedbacks.filter(
-    (feedback) => typeof feedback.Company__c === 'string' && feedback.Company__c.trim()
+    (feedback) =>
+      typeof feedback.Company__c === "string" &&
+      feedback.Company__c.trim()
   );
 
   if (companyFeedbacks.length === 0) {
-    renderCollaborationStatus('No collaboration feedback available yet.');
+    renderCollaborationStatus("No collaboration feedback available yet.");
     return;
   }
 
+  const fragment = document.createDocumentFragment();
+
   companyFeedbacks.forEach((feedback, index) => {
-    const card = document.createElement('li');
-    card.className = 'testimonials-item';
+    const card = document.createElement("li");
+    card.className = "testimonials-item";
 
-    const content = document.createElement('div');
-    content.className = 'content-card';
-    content.dataset.testimonialsItem = '';
+    const content = document.createElement("div");
+    content.className = "content-card";
+    content.dataset.testimonialsItem = "";
 
-    const avatarBox = document.createElement('figure');
-    avatarBox.className = 'testimonials-avatar-box';
-    const avatar = document.createElement('img');
-    const name = feedback.Name || 'Anonymous';
+    const avatarBox = document.createElement("figure");
+    avatarBox.className = "testimonials-avatar-box";
+
+    const avatar = document.createElement("img");
+    const name = feedback.Name || "Anonymous";
     avatar.src = getFeedbackAvatarSrc(feedback, index);
     avatar.alt = name;
     avatar.width = 60;
-    avatar.dataset.testimonialsAvatar = '';
+    avatar.loading = "lazy";
+    avatar.dataset.testimonialsAvatar = "";
     avatarBox.appendChild(avatar);
 
-    const title = document.createElement('h4');
-    title.className = 'h4 testimonials-item-title';
-    title.dataset.testimonialsTitle = '';
+    const title = document.createElement("h4");
+    title.className = "h4 testimonials-item-title";
+    title.dataset.testimonialsTitle = "";
     title.textContent = name;
 
-    const company = document.createElement('p');
-    company.className = 'testimonials-item-company';
-    company.dataset.testimonialsCompany = '';
-    company.textContent = feedback.Company__c || '';
+    const company = document.createElement("p");
+    company.className = "testimonials-item-company";
+    company.dataset.testimonialsCompany = "";
+    company.textContent = feedback.Company__c || "";
 
-    const text = document.createElement('div');
-    text.className = 'testimonials-text';
-    text.dataset.testimonialsText = '';
-    const comment = document.createElement('p');
-    comment.textContent = feedback.Comments__c || 'No comments';
+    const text = document.createElement("div");
+    text.className = "testimonials-text";
+    text.dataset.testimonialsText = "";
+
+    const comment = document.createElement("p");
+    comment.textContent = feedback.Comments__c || "No comments";
     text.appendChild(comment);
 
     content.append(avatarBox, title, company, text);
     card.appendChild(content);
-    container.appendChild(card);
+    fragment.appendChild(card);
   });
+
+  container.appendChild(fragment);
 }
 
 function renderFeedbackCards(feedbacks) {
-  const container = document.getElementById('feedbackContainer');
+  const container = document.getElementById("feedbackContainer");
   if (!container) return;
 
-  container.innerHTML = '';
+  container.replaceChildren();
 
   const generalFeedbacks = feedbacks.filter(
-    (feedback) => typeof feedback.Company__c !== 'string' || !feedback.Company__c.trim()
+    (feedback) =>
+      typeof feedback.Company__c !== "string" ||
+      !feedback.Company__c.trim()
   );
 
   if (generalFeedbacks.length === 0) {
-    container.innerHTML = '<div class="no-feedback">No feedback available yet.</div>';
+    const emptyMessage = document.createElement("li");
+    emptyMessage.className = "no-feedback";
+    emptyMessage.textContent = "No feedback available yet.";
+    container.appendChild(emptyMessage);
     return;
   }
 
-  generalFeedbacks.forEach((fb, index) => {
-    const card = document.createElement('li');
-    card.className = 'testimonials-item';
-    
-    const avatarSrc = getFeedbackAvatarSrc(fb, index);
-    const name = fb.Name || 'Anonymous';
-    const email = fb.Email__c || '';
-    const phone = fb.Phone__c || '';
-    const comments = fb.Comments__c || 'No comments';
-    const createdDate = fb.CreatedDate || '';
-    
-    card.innerHTML = `
-      <div class="content-card" data-feedback-item>
-        <figure class="testimonials-avatar-box">
-          <img src="${avatarSrc}" alt="${name}" width="60" data-feedback-avatar />
-        </figure>
-        <h4 class="h4 testimonials-item-title" data-feedback-title>${name}</h4>
-        <div class="testimonials-text" data-feedback-text>
-          <p>${truncateText(comments, 150)}</p>
-        </div>
-      </div>
-    `;
-    
-    // Add click event to open modal
-    card.querySelector('[data-feedback-item]').addEventListener('click', () => {
-      openFeedbackModal(fb, avatarSrc);
+  const fragment = document.createDocumentFragment();
+
+  generalFeedbacks.forEach((feedback, index) => {
+    const card = document.createElement("li");
+    card.className = "testimonials-item";
+
+    const avatarSrc = getFeedbackAvatarSrc(feedback, index);
+    const name = feedback.Name || "Anonymous";
+    const comments = feedback.Comments__c || "No comments";
+
+    const content = document.createElement("div");
+    content.className = "content-card";
+    content.dataset.feedbackItem = "";
+
+    const avatarBox = document.createElement("figure");
+    avatarBox.className = "testimonials-avatar-box";
+
+    const avatar = document.createElement("img");
+    avatar.src = avatarSrc;
+    avatar.alt = name;
+    avatar.width = 60;
+    avatar.loading = "lazy";
+    avatar.dataset.feedbackAvatar = "";
+    avatarBox.appendChild(avatar);
+
+    const title = document.createElement("h4");
+    title.className = "h4 testimonials-item-title";
+    title.dataset.feedbackTitle = "";
+    title.textContent = name;
+
+    const text = document.createElement("div");
+    text.className = "testimonials-text";
+    text.dataset.feedbackText = "";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = truncateText(comments, 150);
+    text.appendChild(paragraph);
+
+    content.append(avatarBox, title, text);
+    card.appendChild(content);
+
+    content.addEventListener("click", () => {
+      openFeedbackModal(feedback, avatarSrc);
     });
-    
-    container.appendChild(card);
+
+    fragment.appendChild(card);
   });
+
+  container.appendChild(fragment);
 }
 
 function truncateText(text, maxLength) {
