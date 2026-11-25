@@ -610,6 +610,17 @@ main {
   padding: 20px 0;
 }
 
+.feedback-retry-btn {
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 14px;
+  border: 1px solid var(--orange-yellow-crayola);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--orange-yellow-crayola);
+  cursor: pointer;
+}
+
 
 /**
  * #testimonials-modal

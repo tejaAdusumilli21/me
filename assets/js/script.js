@@ -279,6 +279,29 @@ let cachedFeedbacks;
 let feedbackRequest = null;
 let feedbackRequestController = null;
 
+function renderFeedbackMessage(container, message, { retry = false } = {}) {
+  container.replaceChildren();
+
+  const status = document.createElement("li");
+  status.className = "testimonials-status";
+  status.textContent = message;
+
+  if (retry) {
+    status.classList.add("error");
+
+    const retryButton = document.createElement("button");
+    retryButton.type = "button";
+    retryButton.className = "feedback-retry-btn";
+    retryButton.textContent = "Retry";
+    retryButton.addEventListener("click", () => {
+      void loadFeedbackData({ refresh: true });
+    });
+    status.appendChild(retryButton);
+  }
+
+  container.appendChild(status);
+}
+
 async function loadFeedbackData({
   refresh = false,
   showLoading = true
@@ -293,6 +316,10 @@ async function loadFeedbackData({
     return cachedFeedbacks;
   }
 
+  if (showLoading) {
+    renderFeedbackMessage(container, "Loading feedback...");
+  }
+
   // Reuse the active request to prevent duplicate GET calls.
   if (feedbackRequest && !refresh) {
     return feedbackRequest;
@@ -303,24 +330,31 @@ async function loadFeedbackData({
     feedbackRequestController?.abort();
   }
 
-  if (showLoading) {
-    container.innerHTML = '<li class="loading">Loading feedback...</li>';
-  }
-
   const controller = new AbortController();
   feedbackRequestController = controller;
 
   const startedAt = performance.now();
-  const timeoutId = setTimeout(() => controller.abort(), 15000);
+  let timeoutId;
+  const timeout = new Promise((resolve, reject) => {
+    timeoutId = setTimeout(() => {
+      controller.abort();
+      const error = new Error("Feedback request timed out.");
+      error.name = "TimeoutError";
+      reject(error);
+    }, 15000);
+  });
 
   const request = (async () => {
     try {
-      const response = await fetch(FEEDBACK_API_URL, {
-        method: "GET",
-        signal: controller.signal,
-        // Respect the server's cache headers instead of forcing no-store.
-        cache: "default"
-      });
+      const response = await Promise.race([
+        fetch(FEEDBACK_API_URL, {
+          method: "GET",
+          signal: controller.signal,
+          // Respect the server's cache headers instead of forcing no-store.
+          cache: "default"
+        }),
+        timeout
+      ]);
 
       console.info(
         `[Feedback] GET response time: ${Math.round(performance.now() - startedAt)} ms`
@@ -336,6 +370,10 @@ async function loadFeedbackData({
         throw new Error("Unexpected feedback API response; expected an array.");
       }
 
+      if (feedbackRequestController !== controller || controller.signal.aborted) {
+        return null;
+      }
+
       cachedFeedbacks = feedbacks;
       renderCollaborationCards(feedbacks);
       renderFeedbackCards(feedbacks);
@@ -346,15 +384,34 @@ async function loadFeedbackData({
 
       return feedbacks;
     } catch (error) {
-      if (error.name === "AbortError") {
+      if (feedbackRequestController !== controller) {
+        return null;
+      }
+
+      if (error.name === "AbortError" || error.name === "TimeoutError") {
         console.warn("[Feedback] GET request was cancelled or timed out.");
+        renderFeedbackMessage(
+          container,
+          "Feedback is taking longer than expected. Please try again.",
+          { retry: true }
+        );
+        renderCollaborationStatus(
+          "Collaboration feedback is taking longer than expected. Please try again.",
+          { retry: true }
+        );
       } else {
         console.error("[Feedback] Loading failed:", error);
 
-        container.innerHTML =
-          '<li class="error">Unable to load feedback. Please try again.</li>';
+        renderFeedbackMessage(
+          container,
+          "Unable to load feedback. Please try again.",
+          { retry: true }
+        );
 
-        renderCollaborationStatus("Unable to load collaboration feedback.");
+        renderCollaborationStatus(
+          "Unable to load collaboration feedback. Please try again.",
+          { retry: true }
+        );
       }
 
       return null;
@@ -421,14 +478,10 @@ function getFeedbackAvatarSrc(feedback, index) {
   return `./assets/images/${folder}/${filename}`;
 }
 
-function renderCollaborationStatus(message) {
+function renderCollaborationStatus(message, options = {}) {
   const container = document.getElementById('collaborationTestimonials');
   if (!container) return;
-  container.replaceChildren();
-  const status = document.createElement('li');
-  status.className = 'testimonials-status';
-  status.textContent = message;
-  container.appendChild(status);
+  renderFeedbackMessage(container, message, options);
 }
 
 function renderCollaborationCards(feedbacks) {
