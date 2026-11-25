@@ -302,6 +302,67 @@ function renderFeedbackMessage(container, message, { retry = false } = {}) {
   container.appendChild(status);
 }
 
+async function fetchFeedbackWithRetry(signal) {
+  const maxRetries = 1;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt += 1) {
+    const attemptController = new AbortController();
+    const abortAttempt = () => attemptController.abort();
+    signal.addEventListener("abort", abortAttempt, { once: true });
+
+    let timeoutId;
+
+    try {
+      return await Promise.race([
+        (async () => {
+          const response = await fetch(FEEDBACK_API_URL, {
+            method: "GET",
+            signal: attemptController.signal,
+            // Respect the server's cache headers instead of forcing no-store.
+            cache: "default"
+          });
+
+          if (!response.ok) {
+            const error = new Error(`HTTP ${response.status}`);
+            error.retryable = response.status === 429 || response.status >= 500;
+            throw error;
+          }
+
+          const feedbacks = await response.json();
+          if (!Array.isArray(feedbacks)) {
+            throw new Error("Unexpected feedback API response; expected an array.");
+          }
+
+          return feedbacks;
+        })(),
+        new Promise((resolve, reject) => {
+          timeoutId = setTimeout(() => {
+            attemptController.abort();
+            const error = new Error("Feedback request timed out.");
+            error.name = "TimeoutError";
+            reject(error);
+          }, 8000);
+        })
+      ]);
+    } catch (error) {
+      const retryable = error.name === "TimeoutError" ||
+        error.name === "AbortError" ||
+        error.name === "TypeError" ||
+        error.retryable;
+
+      if (signal.aborted || !retryable || attempt === maxRetries) {
+        throw error;
+      }
+
+      console.warn(`[Feedback] GET attempt ${attempt + 1} failed; retrying.`, error);
+      await new Promise((resolve) => setTimeout(resolve, 350));
+    } finally {
+      clearTimeout(timeoutId);
+      signal.removeEventListener("abort", abortAttempt);
+    }
+  }
+}
+
 async function loadFeedbackData({
   refresh = false,
   showLoading = true
@@ -334,41 +395,14 @@ async function loadFeedbackData({
   feedbackRequestController = controller;
 
   const startedAt = performance.now();
-  let timeoutId;
-  const timeout = new Promise((resolve, reject) => {
-    timeoutId = setTimeout(() => {
-      controller.abort();
-      const error = new Error("Feedback request timed out.");
-      error.name = "TimeoutError";
-      reject(error);
-    }, 15000);
-  });
 
   const request = (async () => {
     try {
-      const response = await Promise.race([
-        fetch(FEEDBACK_API_URL, {
-          method: "GET",
-          signal: controller.signal,
-          // Respect the server's cache headers instead of forcing no-store.
-          cache: "default"
-        }),
-        timeout
-      ]);
+      const feedbacks = await fetchFeedbackWithRetry(controller.signal);
 
       console.info(
         `[Feedback] GET response time: ${Math.round(performance.now() - startedAt)} ms`
       );
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const feedbacks = await response.json();
-
-      if (!Array.isArray(feedbacks)) {
-        throw new Error("Unexpected feedback API response; expected an array.");
-      }
 
       if (feedbackRequestController !== controller || controller.signal.aborted) {
         return null;
@@ -423,8 +457,6 @@ async function loadFeedbackData({
   try {
     return await request;
   } finally {
-    clearTimeout(timeoutId);
-
     if (feedbackRequest === request) {
       feedbackRequest = null;
       feedbackRequestController = null;
