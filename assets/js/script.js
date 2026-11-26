@@ -178,7 +178,12 @@ navigationLinks.forEach((link) => {
 // ======================
 // Feedback API Configuration
 // ======================
-const FEEDBACK_API_URL = "https://teja-adusumilli-dev-ed.my.salesforce-sites.com/services/apexrest/FeedbackAPI/";
+const SALESFORCE_FEEDBACK_API_URL =
+  "https://teja-adusumilli-dev-ed.my.salesforce-sites.com/services/apexrest/FeedbackAPI/";
+const FEEDBACK_API_URL =
+  window.location.hostname.endsWith(".netlify.app")
+    ? "/.netlify/functions/salesforce-feedback"
+    : SALESFORCE_FEEDBACK_API_URL;
 
 // toast message
 function showToast(message) {
