@@ -15,7 +15,7 @@ Live site: [tejaadusumilli21.github.io/me](https://tejaadusumilli21.github.io/me
 | **Blog** | Links to external blog at [salesforceforward.blogspot.com](https://salesforceforward.blogspot.com/) |
 | **Contact Me** | Contact form with name, email, phone, and comments |
 | **My Work** | Dropdown with Case Studies and My Apps |
-| **Resources** | 15 browser-based developer utilities, 6 interactive architecture patterns, and searchable code snippets and Salesforce errors |
+| **Resources** | 15 browser-based developer utilities, 6 interactive architecture patterns, and code snippets and Salesforce errors filterable by category |
 | **Quiz** | Salesforce developer knowledge quiz (180 questions) |
 
 ---

@@ -539,11 +539,6 @@ main {
   .nav-dropdown > summary { padding-inline: 3px; }
 }
 
-.resources .service-item:hover .h4,
-.resources .service-item:focus-visible .h4 {
-  color: var(--orange-yellow-crayola);
-}
-
 .resource-panel,
 .resource-grid > li {
   min-width: 0;
@@ -571,7 +566,6 @@ main {
 }
 
 .resources select,
-.resources input[type="search"],
 .resources textarea {
   display: block;
   width: 100%;
@@ -601,13 +595,11 @@ main {
 
 .resource-grid > li .resource-code,
 .resource-grid > li h4,
-.resource-grid > li h3,
-.resource-related {
+.resource-grid > li h3 {
   margin-block: 8px;
 }
 
 .resource-actions,
-.resource-filters,
 .resource-steps {
   display: flex;
   flex-wrap: wrap;
@@ -615,8 +607,11 @@ main {
   gap: 10px;
 }
 
-.resource-filters label { flex: 1 1 180px; }
-.resource-status { margin-block: 10px; }
+.resource-category-filter {
+  display: block;
+  max-width: 360px;
+  margin-bottom: 16px;
+}
 
 .resource-button {
   padding: 8px 12px;

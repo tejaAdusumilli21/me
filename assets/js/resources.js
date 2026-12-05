@@ -450,11 +450,8 @@
   }
 
   function initLibrary(name, items, renderContent) {
-    const filters = document.getElementById("resource-" + name + "-filters");
-    const search = filters.querySelector("input");
-    const category = filters.querySelector("select");
+    const category = document.getElementById("resource-" + name + "-category");
     const list = document.getElementById("resource-" + name + "s");
-    const status = document.getElementById("resource-" + name + "-status");
 
     addOption(category, "", "All categories");
     for (const label of new Set(items.map(item => item.category))) {
@@ -462,21 +459,17 @@
     }
 
     function render() {
-      const query = search.value.trim().toLowerCase();
-      const matches = items.filter(item => {
-        return (!category.value || item.category === category.value) &&
-          Object.values(item).some(value => value.toLowerCase().includes(query));
-      });
+      const matches = category.value
+        ? items.filter(item => item.category === category.value)
+        : items;
       list.replaceChildren(...matches.map(item => {
         const card = create("li");
         card.append(create("span", item.category, "resource-category"), create("h3", item.title, "h4"));
         renderContent(card, item);
         return card;
       }));
-      status.textContent = matches.length ? "" : "No matches. Try another search or category.";
     }
 
-    search.addEventListener("input", render);
     category.addEventListener("change", render);
     render();
   }
