@@ -65,7 +65,6 @@ Live site: [tejaadusumilli21.github.io/me](https://tejaadusumilli21.github.io/me
 
 ## Contact
 
-- Email: [teamteja3@icloud.com](mailto:teamteja3@icloud.com)
 - LinkedIn: [linkedin.com/in/teja-adusumilli-5434a9188](https://www.linkedin.com/in/teja-adusumilli-5434a9188)
 - GitHub: [github.com/tejaAdusumilli21](https://github.com/tejaAdusumilli21)
 - Trailhead: [salesforce.com/trailblazer/tteja21](https://www.salesforce.com/trailblazer/tteja21)
