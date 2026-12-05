@@ -288,9 +288,9 @@
             <button class="navbar-link" data-nav-link="contact">Contact Me</button>
           </li>
           <li class="navbar-item">
-            <details class="work-menu" id="work-menu">
+            <details class="nav-dropdown" id="work-menu">
               <summary class="navbar-link">My Work</summary>
-              <ul class="work-menu-list">
+              <ul class="nav-dropdown-list">
                 <li><button type="button" class="navbar-link" data-nav-link="case-studies">Case Studies</button></li>
                 <li><button type="button" class="navbar-link" data-nav-link="my-apps">My Apps</button></li>
               </ul>
@@ -299,6 +299,17 @@
           <!-- <li class="navbar-item">
             <button class="navbar-link" data-nav-link>storyhouse</button>
           </li> -->
+          <li class="navbar-item">
+            <details class="nav-dropdown" id="resources-menu">
+              <summary class="navbar-link">Resources</summary>
+              <ul class="nav-dropdown-list">
+                <li><button type="button" class="navbar-link" data-nav-link="developer-toolkit">Developer toolkit</button></li>
+                <li><button type="button" class="navbar-link" data-nav-link="architecture-lab">Architecture lab</button></li>
+                <li><button type="button" class="navbar-link" data-nav-link="code-library">Code library</button></li>
+                <li><button type="button" class="navbar-link" data-nav-link="error-encyclopedia">Error encyclopedia</button></li>
+              </ul>
+            </details>
+          </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Quiz</button>
           </li>
@@ -1010,6 +1021,71 @@ Case and work order to there field support team.
     </section>
   </div>
 </article>
+
+      <article class="resources" data-page="developer-toolkit">
+        <header>
+          <h2 class="h2 article-title">Developer toolkit</h2>
+        </header>
+
+        <ul class="service-list">
+          <li>
+            <a class="service-item" href="https://salesforceplayground.rf.gd/">
+              <span class="h4">Salesforce Playground</span>
+            </a>
+          </li>
+          <li>
+            <a class="service-item" href="https://apexforge.free.nf/">
+              <span class="h4">ApexForge</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <article class="resources" data-page="architecture-lab">
+        <header>
+          <h2 class="h2 article-title">Architecture lab</h2>
+        </header>
+
+        <section class="about-text">
+          <h3 class="h4">Design an Apex trigger handler</h3>
+          <p>Sketch a trigger that delegates record processing to a handler class. Separate before-update work from after-update work, then decide how to test both paths with a batch of records.</p>
+        </section>
+      </article>
+
+      <article class="resources" data-page="code-library">
+        <header>
+          <h2 class="h2 article-title">Code library</h2>
+        </header>
+
+        <ul class="service-list">
+          <li>
+            <a class="service-item" href="https://salesforceforward.blogspot.com/search/label/LWC">
+              <span class="h4">Lightning Web Components</span>
+            </a>
+          </li>
+          <li>
+            <a class="service-item" href="https://salesforceforward.blogspot.com/search/label/Apex">
+              <span class="h4">Apex</span>
+            </a>
+          </li>
+          <li>
+            <a class="service-item" href="https://javascript-decoded.netlify.app/">
+              <span class="h4">JavaScript Decoded</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <article class="resources" data-page="error-encyclopedia">
+        <header>
+          <h2 class="h2 article-title">Error encyclopedia</h2>
+        </header>
+
+        <section class="about-text">
+          <h3 class="h4">Too many SOQL queries: 101</h3>
+          <p>Check for SOQL queries inside loops. Collect the IDs first, query the records together with an IN clause, then use a map to look up the results.</p>
+        </section>
+      </article>
 
 <article class="storyhouse" data-page="storyhouse">
   <!-- <header>

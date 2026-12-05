@@ -150,30 +150,35 @@ for (let i = 0; i < formInputs.length; i++) {
 // page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
-const workMenu = document.getElementById("work-menu");
-const workMenuSummary = workMenu.querySelector("summary");
+const dropdowns = document.querySelectorAll(".nav-dropdown");
 
 document.addEventListener("click", (event) => {
-  if (workMenu.open && !workMenu.contains(event.target)) {
-    workMenu.open = false;
-  }
+  dropdowns.forEach((dropdown) => {
+    if (dropdown.open && !dropdown.contains(event.target)) {
+      dropdown.open = false;
+    }
+  });
 });
 
-workMenu.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && workMenu.open) {
-    workMenu.open = false;
-    workMenuSummary.focus();
-  }
+dropdowns.forEach((dropdown) => {
+  dropdown.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && dropdown.open) {
+      dropdown.open = false;
+      dropdown.querySelector("summary").focus();
+    }
+  });
 });
 
 // add event to all nav link
 navigationLinks.forEach((link) => {
   link.addEventListener("click", function () {
     const targetPage = this.dataset.navLink || this.textContent.trim().toLowerCase();
-    if (workMenu.open) {
-      workMenu.open = false;
-      if (workMenu.contains(link)) workMenuSummary.focus();
-    }
+    dropdowns.forEach((dropdown) => {
+      if (dropdown.open) {
+        dropdown.open = false;
+        if (dropdown.contains(link)) dropdown.querySelector("summary").focus();
+      }
+    });
 
     pages.forEach((page) => {
       if (page.dataset.page === targetPage) {
