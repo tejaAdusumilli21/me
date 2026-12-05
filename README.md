@@ -14,12 +14,12 @@ Live site: [tejaadusumilli21.github.io/me](https://tejaadusumilli21.github.io/me
 | **Resume** | Education history, work experience (2019–Present), skill progress bars, and PDF download |
 | **Blog** | Links to external blog at [salesforceforward.blogspot.com](https://salesforceforward.blogspot.com/) |
 | **Contact Me** | Contact form with name, email, phone, and comments |
-| **Projects** | Interactive project cards with tilt effect |
+| **My Work** | Dropdown with Case Studies and My Apps |
 | **Quiz** | Salesforce developer knowledge quiz (180 questions) |
 
 ---
 
-## Projects
+## My Apps
 
 - **Mini Note** — A lightweight Chrome extension with smart search, Kanban board, drawing canvas, auto-save, and dark mode
 - **Plio Workspace** — Personal productivity web app with Kanban boards, rich-text notes, role-based sharing, and live calendar

@@ -288,7 +288,13 @@
             <button class="navbar-link" data-nav-link="contact">Contact Me</button>
           </li>
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Projects</button>
+            <details class="work-menu" id="work-menu">
+              <summary class="navbar-link">My Work</summary>
+              <ul class="work-menu-list">
+                <li><button type="button" class="navbar-link" data-nav-link="case-studies">Case Studies</button></li>
+                <li><button type="button" class="navbar-link" data-nav-link="my-apps">My Apps</button></li>
+              </ul>
+            </details>
           </li>
           <!-- <li class="navbar-item">
             <button class="navbar-link" data-nav-link>storyhouse</button>
@@ -846,12 +852,36 @@ Case and work order to there field support team.
         </section>
       </article>
       <!--
-        - #PROJECTS
+        - #MY WORK
       -->
 
-<article class="projects" data-page="projects">
+      <article class="case-studies" data-page="case-studies">
+        <header>
+          <h2 class="h2 article-title">Case Studies</h2>
+        </header>
+
+        <ul class="timeline-list">
+          <li class="timeline-item">
+            <h3 class="h3 timeline-item-title">CVS Health</h3>
+            <span>Healthcare · Service Cloud</span>
+            <p class="timeline-text">Developed and maintained custom Salesforce Service Cloud solutions for customer service operations and healthcare workflows.</p>
+          </li>
+          <li class="timeline-item">
+            <h3 class="h3 timeline-item-title">Adheris Health</h3>
+            <span>Healthcare · Sales Cloud</span>
+            <p class="timeline-text">Supported and enhanced the Salesforce sales module used for forecasting, award tracking, and contract management.</p>
+          </li>
+          <li class="timeline-item">
+            <h3 class="h3 timeline-item-title">Zan Compute</h3>
+            <span>Smart facilities · Service Cloud</span>
+            <p class="timeline-text">The smart restroom platform used Salesforce Service Cloud cases and work orders to coordinate field support across buildings and airports.</p>
+          </li>
+        </ul>
+      </article>
+
+<article class="projects" data-page="my-apps">
   <header>
-    <h2 class="h2 article-title">Projects</h2>
+    <h2 class="h2 article-title">My Apps</h2>
   </header>
 
   <div class="projects-body">
