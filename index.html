@@ -1027,6 +1027,34 @@ Case and work order to there field support team.
           <h2 class="h2 article-title">Developer toolkit</h2>
         </header>
 
+        <form class="resource-panel" id="resource-toolkit">
+          <label for="resource-tool">Tool</label>
+          <select id="resource-tool"></select>
+          <label for="resource-input">Input</label>
+          <textarea id="resource-input" rows="7" spellcheck="false"></textarea>
+          <div class="resource-actions">
+            <button type="submit" class="resource-button resource-primary">Run tool</button>
+            <button type="button" class="resource-button" id="resource-example">Example</button>
+            <button type="button" class="resource-button" id="resource-clear">Clear</button>
+          </div>
+          <p id="resource-tool-error" role="alert"></p>
+          <h3 class="h4">Output</h3>
+          <pre class="resource-code" id="resource-output" aria-live="polite">Result appears here.</pre>
+          <div class="resource-actions">
+            <button type="button" class="resource-button" id="resource-copy-output" hidden>Copy output</button>
+            <span id="resource-output-status" role="status"></span>
+          </div>
+        </form>
+
+        <details class="resource-panel resource-checklist">
+          <summary class="h4">Deployment checklist</summary>
+          <label><input type="checkbox"> Review metadata dependencies</label>
+          <label><input type="checkbox"> Review permissions</label>
+          <label><input type="checkbox"> Run relevant tests</label>
+          <label><input type="checkbox"> Validate in the target environment</label>
+          <label><input type="checkbox"> Prepare rollback</label>
+        </details>
+
         <ul class="service-list">
           <li>
             <a class="service-item" href="https://salesforceplayground.rf.gd/">
@@ -1046,9 +1074,11 @@ Case and work order to there field support team.
           <h2 class="h2 article-title">Architecture lab</h2>
         </header>
 
-        <section class="about-text">
-          <h3 class="h4">Design an Apex trigger handler</h3>
-          <p>Sketch a trigger that delegates record processing to a handler class. Separate before-update work from after-update work, then decide how to test both paths with a batch of records.</p>
+        <section class="resource-panel" id="resource-architecture">
+          <label for="resource-pattern">Architecture pattern</label>
+          <select id="resource-pattern"></select>
+          <ol class="resource-steps" id="resource-steps"></ol>
+          <p id="resource-step-detail" role="status"></p>
         </section>
       </article>
 
@@ -1057,6 +1087,14 @@ Case and work order to there field support team.
           <h2 class="h2 article-title">Code library</h2>
         </header>
 
+        <div class="resource-filters" id="resource-snippet-filters">
+          <label>Search snippets <input type="search" autocomplete="off"></label>
+          <label>Category <select></select></label>
+        </div>
+        <p class="resource-status" id="resource-snippet-status" role="status"></p>
+        <ul class="resource-grid" id="resource-snippets"></ul>
+
+        <h3 class="h4 resource-related">Related tutorials</h3>
         <ul class="service-list">
           <li>
             <a class="service-item" href="https://salesforceforward.blogspot.com/search/label/LWC">
@@ -1081,10 +1119,12 @@ Case and work order to there field support team.
           <h2 class="h2 article-title">Error encyclopedia</h2>
         </header>
 
-        <section class="about-text">
-          <h3 class="h4">Too many SOQL queries: 101</h3>
-          <p>Check for SOQL queries inside loops. Collect the IDs first, query the records together with an IN clause, then use a map to look up the results.</p>
-        </section>
+        <div class="resource-filters" id="resource-error-filters">
+          <label>Search errors <input type="search" autocomplete="off"></label>
+          <label>Category <select></select></label>
+        </div>
+        <p class="resource-status" id="resource-error-status" role="status"></p>
+        <ul class="resource-grid" id="resource-errors"></ul>
       </article>
 
 <article class="storyhouse" data-page="storyhouse">
@@ -1669,6 +1709,7 @@ Case and work order to there field support team.
     - custom js link
   -->
   <script src="./assets/js/script.js"></script>
+  <script src="./assets/js/resources.js" defer></script>
   <script src="./assets/js/vanilla-tilt.js"></script>
   <script src="./assets/js/quiz.js"></script>
   <script src="./assets/js/mini-quiz.js"></script>
