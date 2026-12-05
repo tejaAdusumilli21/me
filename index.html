@@ -307,11 +307,9 @@
                 <li><button type="button" class="navbar-link" data-nav-link="architecture-lab">Architecture lab</button></li>
                 <li><button type="button" class="navbar-link" data-nav-link="code-library">Code library</button></li>
                 <li><button type="button" class="navbar-link" data-nav-link="error-encyclopedia">Error encyclopedia</button></li>
+                <li><button type="button" class="navbar-link" data-nav-link="quiz">Practice Test</button></li>
               </ul>
             </details>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Quiz</button>
           </li>
         </ul>
       </nav>
@@ -940,7 +938,7 @@ Case and work order to there field support team.
       </div>
 
       <!-- Card 3 -->
-      <div class="pcard pcard-wide" data-tilt onclick="Array.from(document.querySelectorAll('[data-nav-link]')).find(l=>l.textContent.toLowerCase()==='quiz')?.click()">
+      <div class="pcard pcard-wide" data-tilt onclick="document.querySelector('[data-nav-link=&quot;quiz&quot;]')?.click()">
         <div class="pcard-inner">
           <span class="pcard-num">03</span>
           <div class="pcard-split-left">
@@ -1164,7 +1162,7 @@ Case and work order to there field support team.
 <article class="quiz" data-page="quiz">
 
       <header>
-        <h2 class="h2 article-title">Quiz</h2>
+        <h2 class="h2 article-title">Practice Test</h2>
       </header>
 
     <section>
@@ -1931,7 +1929,7 @@ Case and work order to there field support team.
     const MENU = [
       { label: 'Learn LWC', icon: 'bolt', url: 'https://salesforceforward.blogspot.com/search/label/LWC' },
       { label: 'Learn Apex', icon: 'puzzle-piece', url: 'https://salesforceforward.blogspot.com/search/label/Apex' },
-      { label: 'Take Test', icon: 'pen-to-square', tab: 'quiz' },
+      { label: 'Practice Test', icon: 'pen-to-square', tab: 'quiz' },
       { label: 'Contact Me', icon: 'comment-dots', tab: 'contact' },
       { label: 'Learn JS', icon: 'globe', url: 'https://javascript-decoded.netlify.app/' },
       { label: 'Buy Me a Coffee', icon: 'mug-hot', action: 'coffee' },
@@ -2018,7 +2016,7 @@ Case and work order to there field support team.
           afBotMsg(`Great choice! Opening <strong>${afEsc(c.label)}</strong> for you… <i class=icon-rocket aria-hidden=true></i>`);
           setTimeout(() => window.open(c.url, '_blank'), 700);
         } else if (c.tab) {
-          const labels = { quiz: 'Quiz <i class=icon-bullseye aria-hidden=true></i>', contact: 'Contact Me <i class=icon-comment-dots aria-hidden=true></i>' };
+          const labels = { quiz: 'Practice Test <i class=icon-bullseye aria-hidden=true></i>', contact: 'Contact Me <i class=icon-comment-dots aria-hidden=true></i>' };
           afBotMsg(`Opening the <strong>${labels[c.tab]}</strong> section.${c.tab === 'quiz' ? ' Good luck, ' + afEsc(afName) + '!' : ''}`);
           setTimeout(() => afNavTab(c.tab), 800);
         }
@@ -2059,7 +2057,7 @@ Case and work order to there field support team.
       } else if (/apex/.test(lo)) {
         afTypingThen(700, () => { afBotMsg('Opening <strong>Apex articles</strong> <i class=icon-puzzle-piece aria-hidden=true></i>'); setTimeout(() => window.open('https://salesforceforward.blogspot.com/search/label/Apex','_blank'), 700); });
       } else if (/test|quiz/.test(lo)) {
-        afTypingThen(700, () => { afBotMsg('Taking you to the <strong>Quiz</strong> section <i class=icon-bullseye aria-hidden=true></i>'); setTimeout(() => afNavTab('quiz'), 700); });
+        afTypingThen(700, () => { afBotMsg('Opening <strong>Practice Test</strong> <i class=icon-bullseye aria-hidden=true></i>'); setTimeout(() => afNavTab('quiz'), 700); });
       } else if (/feedback|contact/.test(lo)) {
         afTypingThen(700, () => { afBotMsg('Opening the <strong>Contact Me</strong> section <i class=icon-comment-dots aria-hidden=true></i>'); setTimeout(() => afNavTab('contact'), 700); });
       } else if (/\bjs\b|javascript/.test(lo)) {
