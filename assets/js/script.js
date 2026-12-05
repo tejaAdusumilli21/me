@@ -154,17 +154,12 @@ const pages = document.querySelectorAll("[data-page]");
 // add event to all nav link
 navigationLinks.forEach((link) => {
   link.addEventListener("click", function () {
-    const targetPage = this.innerHTML.toLowerCase();
+    const targetPage = this.dataset.navLink || this.textContent.trim().toLowerCase();
     pages.forEach((page) => {
       if (page.dataset.page === targetPage) {
         page.classList.add("active");
         link.classList.add("active");
         window.scrollTo(0, 0);
-        
-        // Load feedback when contact page is active
-        if (targetPage === 'feedback') {
-          loadFeedbackData();
-        }
       } else {
         page.classList.remove("active");
         navigationLinks.forEach((navLink) => {
@@ -258,9 +253,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
       showToast("Feedback submitted successfully!");
       feedbackForm.reset();
-
-      // Refresh feedback cards in the background after the save succeeds.
-      void loadFeedbackData({ refresh: true, showLoading: false });
     } catch (error) {
       console.error("[Feedback] Submission error:", error);
       showToast("Unable to submit feedback. Please check your connection and try again.");
@@ -372,18 +364,17 @@ async function loadFeedbackData({
   refresh = false,
   showLoading = true
 } = {}) {
-  const container = document.getElementById("feedbackContainer");
+  const container = document.getElementById("collaborationTestimonials");
   if (!container) return null;
 
   // Re-render cached data immediately unless a refresh was requested.
   if (!refresh && Array.isArray(cachedFeedbacks)) {
     renderCollaborationCards(cachedFeedbacks);
-    renderFeedbackCards(cachedFeedbacks);
     return cachedFeedbacks;
   }
 
   if (showLoading) {
-    renderFeedbackMessage(container, "Loading feedback...");
+    renderFeedbackMessage(container, "Loading collaboration feedback...");
   }
 
   // Reuse the active request to prevent duplicate GET calls.
@@ -415,7 +406,6 @@ async function loadFeedbackData({
 
       cachedFeedbacks = feedbacks;
       renderCollaborationCards(feedbacks);
-      renderFeedbackCards(feedbacks);
 
       console.info(
         `[Feedback] GET total time: ${Math.round(performance.now() - startedAt)} ms; records: ${feedbacks.length}`
@@ -429,11 +419,6 @@ async function loadFeedbackData({
 
       if (error.name === "AbortError" || error.name === "TimeoutError") {
         console.warn("[Feedback] GET request was cancelled or timed out.");
-        renderFeedbackMessage(
-          container,
-          "Feedback is taking longer than expected. Please try again.",
-          { retry: true }
-        );
         renderCollaborationStatus(
           "Collaboration feedback is taking longer than expected. Please try again.",
           { retry: true }
@@ -441,11 +426,6 @@ async function loadFeedbackData({
       } else {
         console.error("[Feedback] Loading failed:", error);
 
-        renderFeedbackMessage(
-          container,
-          "Unable to load feedback. Please try again.",
-          { retry: true }
-        );
 
         renderCollaborationStatus(
           "Unable to load collaboration feedback. Please try again.",
@@ -585,138 +565,6 @@ function renderCollaborationCards(feedbacks) {
 
   container.appendChild(fragment);
 }
-
-function renderFeedbackCards(feedbacks) {
-  const container = document.getElementById("feedbackContainer");
-  if (!container) return;
-
-  container.replaceChildren();
-
-  const generalFeedbacks = feedbacks.filter(
-    (feedback) =>
-      typeof feedback.Company__c !== "string" ||
-      !feedback.Company__c.trim()
-  );
-
-  if (generalFeedbacks.length === 0) {
-    const emptyMessage = document.createElement("li");
-    emptyMessage.className = "no-feedback";
-    emptyMessage.textContent = "No feedback available yet.";
-    container.appendChild(emptyMessage);
-    return;
-  }
-
-  const fragment = document.createDocumentFragment();
-
-  generalFeedbacks.forEach((feedback, index) => {
-    const card = document.createElement("li");
-    card.className = "testimonials-item";
-
-    const avatarSrc = getFeedbackAvatarSrc(feedback, index);
-    const name = feedback.Name || "Anonymous";
-    const comments = feedback.Comments__c || "No comments";
-
-    const content = document.createElement("div");
-    content.className = "content-card";
-    content.dataset.feedbackItem = "";
-
-    const avatarBox = document.createElement("figure");
-    avatarBox.className = "testimonials-avatar-box";
-
-    const avatar = document.createElement("img");
-    avatar.src = avatarSrc;
-    avatar.alt = name;
-    avatar.width = 60;
-    avatar.loading = "lazy";
-    avatar.dataset.feedbackAvatar = "";
-    avatarBox.appendChild(avatar);
-
-    const title = document.createElement("h4");
-    title.className = "h4 testimonials-item-title";
-    title.dataset.feedbackTitle = "";
-    title.textContent = name;
-
-    const text = document.createElement("div");
-    text.className = "testimonials-text";
-    text.dataset.feedbackText = "";
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = truncateText(comments, 150);
-    text.appendChild(paragraph);
-
-    content.append(avatarBox, title, text);
-    card.appendChild(content);
-
-    content.addEventListener("click", () => {
-      openFeedbackModal(feedback, avatarSrc);
-    });
-
-    fragment.appendChild(card);
-  });
-
-  container.appendChild(fragment);
-}
-
-function truncateText(text, maxLength) {
-  if (!text) return '';
-  return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
-}
-
-function openFeedbackModal(feedback, avatarSrc) {
-  const modalContainer = document.getElementById('feedbackModalContainer');
-  const modalImg = document.getElementById('feedback-modal-img');
-  const modalName = document.getElementById('feedback-modal-name');
-  const modalEmail = document.getElementById('feedback-modal-email');
-  const modalPhone = document.getElementById('feedback-modal-phone');
-  const modalDate = document.getElementById('feedback-modal-date');
-  const modalComment = document.getElementById('feedback-modal-comment');
-
-  if (!modalContainer) return;
-
-  const name = feedback.Name || 'Anonymous';
-  const email = feedback.Email__c || '';
-  const phone = feedback.Phone__c || '';
-  const comments = feedback.Comments__c || 'No comments provided.';
-  const createdDate = feedback.CreatedDate ? new Date(feedback.CreatedDate).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }) : '';
-
-  modalImg.src = avatarSrc;
-  modalImg.alt = name;
-  modalName.textContent = name;
-  setFeedbackContact(modalEmail, email, 'envelope');
-  setFeedbackContact(modalPhone, phone, 'mobile-screen-button');
-  modalDate.textContent = createdDate;
-  modalComment.textContent = comments;
-
-  modalContainer.style.display = 'flex';
-  modalContainer.classList.add('active');
-}
-
-function setFeedbackContact(element, value, iconName) {
-  element.replaceChildren();
-  if (!value) return;
-
-  const icon = document.createElement('i');
-  icon.className = `icon-${iconName}`;
-  icon.setAttribute('aria-hidden', 'true');
-  element.append(icon, document.createTextNode(` ${value}`));
-}
-
-function closeFeedbackModal() {
-  const modalContainer = document.getElementById('feedbackModalContainer');
-  if (modalContainer) {
-    modalContainer.classList.remove('active');
-    setTimeout(() => {
-      modalContainer.style.display = 'none';
-    }, 300);
-  }
-}
-
-// Expose globally
-window.closeFeedbackModal = closeFeedbackModal;
 
 // ======================
 // Quiz Attempt -> Salesforce (POST)
@@ -925,19 +773,6 @@ function updateArrowVisibilityCertificates() {
   prevBtn.style.visibility = container.scrollLeft <= 0 ? "hidden" : "visible";
   nextBtn.style.visibility = container.scrollLeft + container.clientWidth >= container.scrollWidth - 1 ? "hidden" : "visible";
 }
-// Add event listeners for feedback modal
-document.addEventListener('DOMContentLoaded', () => {
-  const feedbackModalCloseBtn = document.querySelector('[data-feedback-modal-close-btn]');
-  const feedbackOverlay = document.querySelector('[data-feedback-overlay]');
-
-  if (feedbackModalCloseBtn) {
-    feedbackModalCloseBtn.addEventListener('click', closeFeedbackModal);
-  }
-
-  if (feedbackOverlay) {
-    feedbackOverlay.addEventListener('click', closeFeedbackModal);
-  }
-});
 document.addEventListener("DOMContentLoaded", () => {
   const testimonialsContainer = document.querySelector(".testimonials-wrapper .testimonials-list");
   if (testimonialsContainer) {

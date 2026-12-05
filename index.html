@@ -323,7 +323,7 @@
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Feedback</button>
+            <button class="navbar-link" data-nav-link="contact">Contact Me</button>
           </li>
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Projects</button>
@@ -678,7 +678,7 @@
       <article class="resume" data-page="resume">
         <header class="resume-header">
           <h2 class="h2 article-title">Resume</h2>
-          <a href="assets/AVD_Sivateja__Resume.pdf" download class="resume-btn">
+          <a href="assets/AVD_Sivateja_Resume_0.pdf" download class="resume-btn">
             <ion-icon name="download-outline"></ion-icon>
             <span>Download Resume</span>
           </a>
@@ -865,9 +865,9 @@ Case and work order to there field support team.
         - #CONTACT
       -->
 
-      <article class="feedback" data-page="feedback">
+      <article class="contact" data-page="contact">
         <header>
-          <h2 class="h2 article-title">Feedback</h2>
+          <h2 class="h2 article-title">Contact Me</h2>
         </header>
 
         <section class="about-text">
@@ -882,43 +882,6 @@ Case and work order to there field support team.
           </div>
           <div id="toast" class="toast hidden">Submitted Successfully!</div>
         </section>
-
-        <!-- Feedback Viewer Card -->
-        <section class="testimonials">
-          <h3 class="h3 testimonials-title">What People Say</h3>
-
-          <ul id="feedbackContainer" class="testimonials-list feedback-grid" aria-live="polite"></ul>
-        </section>
-
-        <!-- Feedback Modal -->
-        <div class="modal-container" id="feedbackModalContainer" data-feedback-modal-container style="display:none;">
-          <div class="overlay" data-feedback-overlay></div>
-
-          <section class="testimonials-modal">
-            <button class="modal-close-btn" data-feedback-modal-close-btn onclick="closeFeedbackModal()">
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-
-            <div class="modal-img-wrapper">
-              <figure class="modal-avatar-box">
-                <img id="feedback-modal-img" src="./assets/images/avatar-1.png" alt="Avatar" width="80" />
-              </figure>
-              <img src="./assets/images/icon-quote.svg" alt="quote icon" />
-            </div>
-
-            <div class="modal-content">
-              <h4 class="h3 modal-title" id="feedback-modal-name"></h4>
-              <p id="feedback-modal-email" class="modal-meta-text"></p>
-              <p id="feedback-modal-phone" class="modal-meta-text"></p>
-              <time id="feedback-modal-date" class="modal-date-text"></time>
-
-              <div data-feedback-modal-text style="margin-top: 20px;">
-                <h5 class="modal-suggestion-title">Suggestion:</h5>
-                <p id="feedback-modal-comment" class="modal-comment-text"></p>
-              </div>
-            </div>
-          </section>
-        </div>
       </article>
       <!--
         - #PROJECTS
@@ -1900,7 +1863,7 @@ Case and work order to there field support team.
       { label: 'Learn LWC', icon: 'bolt', url: 'https://salesforceforward.blogspot.com/search/label/LWC' },
       { label: 'Learn Apex', icon: 'puzzle-piece', url: 'https://salesforceforward.blogspot.com/search/label/Apex' },
       { label: 'Take Test', icon: 'pen-to-square', tab: 'quiz' },
-      { label: 'Give Feedback', icon: 'comment-dots', tab: 'feedback' },
+      { label: 'Contact Me', icon: 'comment-dots', tab: 'contact' },
       { label: 'Learn JS', icon: 'globe', url: 'https://javascript-decoded.netlify.app/' },
       { label: 'Buy Me a Coffee', icon: 'mug-hot', action: 'coffee' },
     ];
@@ -1986,8 +1949,8 @@ Case and work order to there field support team.
           afBotMsg(`Great choice! Opening <strong>${afEsc(c.label)}</strong> for you… <i class=icon-rocket aria-hidden=true></i>`);
           setTimeout(() => window.open(c.url, '_blank'), 700);
         } else if (c.tab) {
-          const labels = { quiz: 'Quiz <i class=icon-bullseye aria-hidden=true></i>', feedback: 'Feedback <i class=icon-comment-dots aria-hidden=true></i>' };
-          afBotMsg(`Navigating you to the <strong>${labels[c.tab]}</strong> section. ${c.tab === 'quiz' ? 'Good luck, ' + afEsc(afName) + '!' : 'Your thoughts matter!'}`);
+          const labels = { quiz: 'Quiz <i class=icon-bullseye aria-hidden=true></i>', contact: 'Contact Me <i class=icon-comment-dots aria-hidden=true></i>' };
+          afBotMsg(`Opening the <strong>${labels[c.tab]}</strong> section.${c.tab === 'quiz' ? ' Good luck, ' + afEsc(afName) + '!' : ''}`);
           setTimeout(() => afNavTab(c.tab), 800);
         }
         setTimeout(() => {
@@ -1998,9 +1961,8 @@ Case and work order to there field support team.
     }
 
     function afNavTab(tab) {
-      // Find the matching [data-nav-link] button by text content
       const btn = Array.from(document.querySelectorAll('[data-nav-link]'))
-        .find(el => el.textContent.trim().toLowerCase() === tab.toLowerCase());
+        .find(el => (el.dataset.navLink || el.textContent.trim().toLowerCase()) === tab);
       if (btn) { btn.click(); return; }
       // Fallback: scroll to section
       const sec = document.getElementById(tab) || document.querySelector(`[data-page="${tab}"]`);
@@ -2029,8 +1991,8 @@ Case and work order to there field support team.
         afTypingThen(700, () => { afBotMsg('Opening <strong>Apex articles</strong> <i class=icon-puzzle-piece aria-hidden=true></i>'); setTimeout(() => window.open('https://salesforceforward.blogspot.com/search/label/Apex','_blank'), 700); });
       } else if (/test|quiz/.test(lo)) {
         afTypingThen(700, () => { afBotMsg('Taking you to the <strong>Quiz</strong> section <i class=icon-bullseye aria-hidden=true></i>'); setTimeout(() => afNavTab('quiz'), 700); });
-      } else if (/feedback/.test(lo)) {
-        afTypingThen(700, () => { afBotMsg('Opening the <strong>Feedback</strong> section <i class=icon-comment-dots aria-hidden=true></i>'); setTimeout(() => afNavTab('feedback'), 700); });
+      } else if (/feedback|contact/.test(lo)) {
+        afTypingThen(700, () => { afBotMsg('Opening the <strong>Contact Me</strong> section <i class=icon-comment-dots aria-hidden=true></i>'); setTimeout(() => afNavTab('contact'), 700); });
       } else if (/\bjs\b|javascript/.test(lo)) {
         afTypingThen(700, () => { afBotMsg('Launching <strong>JavaScript Decoded</strong> <i class=icon-globe aria-hidden=true></i>'); setTimeout(() => window.open('https://javascript-decoded.netlify.app/','_blank'), 700); });
       } else if (/coffee|support|donate/.test(lo)) {
@@ -2424,9 +2386,7 @@ Case and work order to there field support team.
             body   : JSON.stringify({ name: name || 'Anonymous Supporter', email: '', phone: '', comments: comment }),
           })
           .then(function () {
-            var feedbackNav = Array.from(document.querySelectorAll('[data-nav-link]'))
-              .find(function (el) { return el.textContent.trim().toLowerCase() === 'feedback'; });
-            if (feedbackNav) feedbackNav.click();
+            document.querySelector('[data-nav-link="contact"]')?.click();
             if (typeof loadFeedbackData === 'function') setTimeout(loadFeedbackData, 600);
           })
           .catch(function (err) { console.warn('[Coffee] Feedback post failed:', err); });
