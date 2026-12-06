@@ -1,7 +1,10 @@
 "use strict";
 
-// Randomly cycle sidebar avatar every 5 seconds
+// Randomly cycle the profile avatar every 5 seconds.
 (function () {
+  const avatarImg = document.querySelector("[data-profile-avatar]");
+  if (!avatarImg) return;
+
   const avatarImages = [
     "./assets/images/men/avatar-1.png",
     "./assets/images/men/avator- (4).png",
@@ -15,8 +18,6 @@
   ];
   let lastIndex = -1;
   function setRandomAvatar() {
-    const avatarImg = document.querySelector(".avatar-box img");
-    if (!avatarImg) return;
     let index;
     do { index = Math.floor(Math.random() * avatarImages.length); } while (index === lastIndex);
     lastIndex = index;
@@ -30,15 +31,6 @@
 const elementToggleFunc = function (elem) {
   elem.classList.toggle("active");
 };
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () {
-  elementToggleFunc(sidebar);
-});
 
 // testimonials variables
 const testimonialsList = document.querySelector("#collaborationTestimonials");

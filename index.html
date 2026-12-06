@@ -187,48 +187,6 @@
 
   <main>
     <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Teja Adusumilli" width="80" />
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Teja Adusumilli - Salesforce Developer">Teja Adusumilli</h1>
-
-          <p class="title">Salesforce developer</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-      </div>
-
-      <div class="sidebar-info_more">
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>hyderabad, telangana</address>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </aside>
-
-    <!--
       - #main-content
     -->
 
@@ -293,8 +251,20 @@
 
       <article class="about active" data-page="about">
         <header>
-          <h2 class="h2 article-title">About me</h2>
+          <p class="h2 article-title">About me</p>
         </header>
+
+        <section class="about-hero" aria-labelledby="about-hero-title">
+          <div class="about-hero-copy">
+            <p class="about-hero-greeting">HELLO, I’M</p>
+            <h1 class="about-hero-name" id="about-hero-title">Teja Adusumilli<span>.</span></h1>
+            <h2 class="about-hero-role">Senior Salesforce Developer</h2>
+            <p class="about-hero-description">I build Salesforce solutions, create useful applications and share technical knowledge through Salesforce Forward.</p>
+          </div>
+          <figure class="about-hero-avatar">
+            <img src="./assets/images/my-avatar.png" alt="Teja Adusumilli" width="220" height="220" data-profile-avatar />
+          </figure>
+        </section>
 
         <section class="about-text">
           <p>
