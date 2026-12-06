@@ -2084,6 +2084,12 @@ textarea.form-input::-webkit-resizer { display: none; }
   margin-right: 0;
 }
 
+.certificate-item img {
+  width: min(82%, 128px);
+  height: auto;
+  margin-inline: auto;
+}
+
 .certificate-nav-btn {
   background: none;
   border: none;
