@@ -1,16 +1,7 @@
 # robots.txt for Teja Adusumilli Portfolio
-# https://tejaadusumilli.netlify.app/
+# https://tejaadusumilli.dev/
 
 User-agent: *
-Allow: /
-
-Sitemap: https://tejaadusumilli.netlify.app/sitemap.xml
-
-Crawl-delay: 1
-
 Disallow: /tests/
 
-Allow: /assets/css/
-Allow: /assets/js/
-Allow: /assets/images/
-Allow: /assets/json/
+Sitemap: https://tejaadusumilli.dev/sitemap.xml

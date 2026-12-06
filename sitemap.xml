@@ -1,9 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://tejaadusumilli.netlify.app/</loc>
-    <lastmod>2026-06-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://tejaadusumilli.dev/</loc>
+  </url>
+  <url>
+    <loc>https://tejaadusumilli.dev/astro.html</loc>
+  </url>
+  <url>
+    <loc>https://tejaadusumilli.dev/ruth.html</loc>
+  </url>
+  <url>
+    <loc>https://tejaadusumilli.dev/codey.html</loc>
+  </url>
+  <url>
+    <loc>https://tejaadusumilli.dev/appy.html</loc>
+  </url>
+  <url>
+    <loc>https://tejaadusumilli.dev/einstein.html</loc>
   </url>
 </urlset>

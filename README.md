@@ -2,7 +2,7 @@
 
 A personal portfolio website for **Teja Adusumilli**, Salesforce Developer & Full Stack Engineer based in Hyderabad, India.
 
-Live site: [tejaadusumilli21.github.io/me](https://tejaadusumilli21.github.io/me/)
+Live site: [tejaadusumilli.dev](https://tejaadusumilli.dev/)
 
 ---
 

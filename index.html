@@ -7,38 +7,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary Meta Tags -->
-  <title>Teja Adusumilli | Salesforce Developer & Full Stack Engineer Portfolio</title>
-  <meta name="title" content="Teja Adusumilli | Salesforce Developer & Full Stack Engineer Portfolio" />
-  <meta name="description" content="Teja Adusumilli - Experienced Salesforce Developer and Full Stack Engineer based in Hyderabad, India. Specializing in Apex, Lightning Web Components, Salesforce integrations, and cloud technologies. View my portfolio, projects, and certifications." />
-  <meta name="keywords" content="Teja Adusumilli, Salesforce Developer, Full Stack Developer, Apex Developer, Lightning Web Components, LWC, Salesforce Integrations, Hyderabad Developer, Cloud Developer, Salesforce Consultant, Portfolio" />
+  <title>Teja Adusumilli | Senior Salesforce Developer</title>
+  <meta name="description" content="Senior Salesforce Developer specializing in Apex, Lightning Web Components, Service Cloud, and integrations. Browse case studies, developer tools, and certifications." />
   <meta name="author" content="Teja Adusumilli" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://tejaadusumilli.netlify.app/" />
+  <link rel="canonical" href="https://tejaadusumilli.dev/" />
 
-  <!-- Redirect old GitHub Pages visitors to Netlify -->
+  <!-- Keep old GitHub Pages portfolio links working. -->
   <script>
     if (window.location.hostname === 'tejaadusumilli21.github.io') {
-      var meta = document.createElement('meta');
-      meta.name = 'robots';
-      meta.content = 'noindex, nofollow';
-      document.head.appendChild(meta);
-      window.location.replace('https://tejaadusumilli.netlify.app' + window.location.pathname.replace('/me', '') + window.location.search);
+      const path = window.location.pathname.replace(/^\/me(?=\/|$)/, '').replace(/^\/index\.html\/?$/, '/') || '/';
+      window.location.replace('https://tejaadusumilli.dev' + path + window.location.search + window.location.hash);
     }
   </script>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tejaadusumilli.netlify.app/" />
-  <meta property="og:title" content="Teja Adusumilli | Salesforce Developer & Full Stack Engineer Portfolio" />
-  <meta property="og:description" content="Teja Adusumilli - Experienced Salesforce Developer and Full Stack Engineer based in Hyderabad, India. Specializing in Apex, Lightning Web Components, Salesforce integrations, and cloud technologies. View my portfolio, projects, and certifications." />
-  <meta property="og:image" content="https://tejaadusumilli.netlify.app/assets/images/my-avatar.png" />
+  <meta property="og:url" content="https://tejaadusumilli.dev/" />
+  <meta property="og:title" content="Teja Adusumilli | Senior Salesforce Developer" />
+  <meta property="og:description" content="Senior Salesforce Developer specializing in Apex, Lightning Web Components, Service Cloud, and integrations. Browse case studies, developer tools, and certifications." />
+  <meta property="og:image" content="https://tejaadusumilli.dev/assets/images/my-avatar.png" />
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://tejaadusumilli.netlify.app/" />
-  <meta property="twitter:title" content="Teja Adusumilli | Salesforce Developer & Full Stack Engineer Portfolio" />
-  <meta property="twitter:description" content="Teja Adusumilli - Experienced Salesforce Developer and Full Stack Engineer based in Hyderabad, India. Specializing in Apex, Lightning Web Components, Salesforce integrations, and cloud technologies. View my portfolio, projects, and certifications." />
-  <meta property="twitter:image" content="https://tejaadusumilli.netlify.app/assets/images/my-avatar.png" />
+  <meta property="twitter:url" content="https://tejaadusumilli.dev/" />
+  <meta property="twitter:title" content="Teja Adusumilli | Senior Salesforce Developer" />
+  <meta property="twitter:description" content="Senior Salesforce Developer specializing in Apex, Lightning Web Components, Service Cloud, and integrations. Browse case studies, developer tools, and certifications." />
+  <meta property="twitter:image" content="https://tejaadusumilli.dev/assets/images/my-avatar.png" />
 
   <!-- Theme Color -->
   <meta name="theme-color" content="#ffdb70" />
@@ -82,55 +77,53 @@
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://tejaadusumilli.netlify.app/#website",
-        "url": "https://tejaadusumilli.netlify.app/",
-        "name": "Teja Adusumilli Portfolio",
-        "description": "Professional portfolio of Teja Adusumilli - Salesforce Developer and Full Stack Engineer",
+        "@id": "https://tejaadusumilli.dev/#website",
+        "url": "https://tejaadusumilli.dev/",
+        "name": "Teja Adusumilli",
+        "description": "Senior Salesforce Developer specializing in Apex, Lightning Web Components, Service Cloud, and integrations. Browse case studies, developer tools, and certifications.",
         "publisher": {
-          "@id": "https://tejaadusumilli.netlify.app/#person"
+          "@id": "https://tejaadusumilli.dev/#person"
         },
         "inLanguage": "en-US"
       },
       {
-        "@type": "WebPage",
-        "@id": "https://tejaadusumilli.netlify.app/#webpage",
-        "url": "https://tejaadusumilli.netlify.app/",
-        "name": "Teja Adusumilli | Salesforce Developer & Full Stack Engineer Portfolio",
+        "@type": "ProfilePage",
+        "@id": "https://tejaadusumilli.dev/#webpage",
+        "url": "https://tejaadusumilli.dev/",
+        "name": "Teja Adusumilli | Senior Salesforce Developer",
         "isPartOf": {
-          "@id": "https://tejaadusumilli.netlify.app/#website"
-        },
-        "about": {
-          "@id": "https://tejaadusumilli.netlify.app/#person"
+          "@id": "https://tejaadusumilli.dev/#website"
         },
         "primaryImageOfPage": {
-          "@id": "https://tejaadusumilli.netlify.app/#primaryimage"
+          "@id": "https://tejaadusumilli.dev/#primaryimage"
         },
-        "datePublished": "2024-01-01",
-        "dateModified": "2026-02-01",
-        "description": "Professional portfolio showcasing Salesforce development projects, certifications, and technical skills",
-        "inLanguage": "en-US"
+        "description": "Senior Salesforce Developer specializing in Apex, Lightning Web Components, Service Cloud, and integrations. Browse case studies, developer tools, and certifications.",
+        "inLanguage": "en-US",
+        "mainEntity": {
+          "@id": "https://tejaadusumilli.dev/#person"
+        }
       },
       {
         "@type": "ImageObject",
-        "@id": "https://tejaadusumilli.netlify.app/#primaryimage",
-        "url": "https://tejaadusumilli.netlify.app/assets/images/my-avatar.png",
-        "contentUrl": "https://tejaadusumilli.netlify.app/assets/images/my-avatar.png",
-        "width": 400,
-        "height": 400,
+        "@id": "https://tejaadusumilli.dev/#primaryimage",
+        "url": "https://tejaadusumilli.dev/assets/images/my-avatar.png",
+        "contentUrl": "https://tejaadusumilli.dev/assets/images/my-avatar.png",
+        "width": 200,
+        "height": 196,
         "caption": "Teja Adusumilli - Salesforce Developer"
       },
       {
         "@type": "Person",
-        "@id": "https://tejaadusumilli.netlify.app/#person",
+        "@id": "https://tejaadusumilli.dev/#person",
         "name": "Teja Adusumilli",
         "givenName": "Teja",
         "familyName": "Adusumilli",
-        "url": "https://tejaadusumilli.netlify.app/",
+        "url": "https://tejaadusumilli.dev/",
         "image": {
-          "@id": "https://tejaadusumilli.netlify.app/#primaryimage"
+          "@id": "https://tejaadusumilli.dev/#primaryimage"
         },
-        "jobTitle": "Salesforce Developer",
-        "description": "Experienced Salesforce Developer and Full Stack Engineer specializing in Apex, Lightning Web Components, Salesforce integrations, and cloud technologies.",
+        "jobTitle": "Senior Salesforce Developer",
+        "description": "Senior Salesforce Developer working with Apex, Lightning Web Components, Service Cloud, and Salesforce integrations.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Hyderabad",
@@ -139,8 +132,8 @@
         },
         "sameAs": [
           "https://github.com/tejaAdusumilli21",
-          "https://linkedin.com/in/tejaadusumilli",
-          "https://twitter.com/tejaadusumilli"
+          "https://www.linkedin.com/in/teja-adusumilli-5434a9188/",
+          "https://www.salesforce.com/trailblazer/tteja21"
         ],
         "knowsAbout": [
           "Salesforce Development",
@@ -166,18 +159,6 @@
             "@type": "EducationalOccupationalCredential",
             "name": "Salesforce Certified Platform Developer I",
             "credentialCategory": "Professional Certification"
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": "https://tejaadusumilli.netlify.app/#breadcrumb",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://tejaadusumilli.netlify.app/"
           }
         ]
       }
