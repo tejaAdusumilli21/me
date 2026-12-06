@@ -43,7 +43,6 @@ const overlay = document.querySelector("[data-overlay]");
 // modal variable
 const modalImg = document.querySelector("[data-modal-img]");
 const modalTitle = document.querySelector("[data-modal-title]");
-const modalCompany = document.querySelector("[data-modal-company]");
 const modalText = document.querySelector("[data-modal-text]");
 
 // modal toggle function
@@ -60,13 +59,11 @@ if (testimonialsList) {
 
     const avatar = card.querySelector("[data-testimonials-avatar]");
     const title = card.querySelector("[data-testimonials-title]");
-    const company = card.querySelector("[data-testimonials-company]");
     const text = card.querySelector("[data-testimonials-text]");
 
     modalImg.src = avatar.src;
     modalImg.alt = avatar.alt;
     modalTitle.textContent = title.textContent;
-    modalCompany.textContent = company.textContent;
     modalText.textContent = text.textContent;
     testimonialsModalFunc();
   });
@@ -580,11 +577,6 @@ function renderCollaborationCards(feedbacks) {
     title.dataset.testimonialsTitle = "";
     title.textContent = name;
 
-    const company = document.createElement("p");
-    company.className = "testimonials-item-company";
-    company.dataset.testimonialsCompany = "";
-    company.textContent = feedback.Company__c || "";
-
     const text = document.createElement("div");
     text.className = "testimonials-text";
     text.dataset.testimonialsText = "";
@@ -593,7 +585,7 @@ function renderCollaborationCards(feedbacks) {
     comment.textContent = feedback.Comments__c || "No comments";
     text.appendChild(comment);
 
-    content.append(avatarBox, title, company, text);
+    content.append(avatarBox, title, text);
     card.appendChild(content);
     fragment.appendChild(card);
   });

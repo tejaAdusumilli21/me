@@ -731,12 +731,6 @@ main {
 
 .testimonials-item-title { margin-bottom: 7px; }
 
-.testimonials-item-company {
-  color: var(--light-gray-70);
-  font-size: var(--fs-7);
-  margin-bottom: 7px;
-}
-
 .testimonials-text {
   color: var(--light-gray);
   font-size: var(--fs-6);
