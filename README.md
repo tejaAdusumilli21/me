@@ -11,7 +11,7 @@ Live site: [tejaadusumilli.dev](https://tejaadusumilli.dev/)
 | Page | Description |
 |------|-------------|
 | **About** | Salesforce platform focus, technical expertise, developer resources, testimonials, and certifications |
-| **Resume** | Education history, work experience (2019–Present), skill progress bars, and PDF download |
+| **Career** | Education history, work experience (2019–Present), skill progress bars, and PDF download |
 | **Blog** | Links to external blog at [salesforceforward.blogspot.com](https://salesforceforward.blogspot.com/) |
 | **Contact Me** | Contact form with name, email, phone, and comments |
 | **My Work** | Case Studies, My Apps, and Meet the Salesforce Crew |
