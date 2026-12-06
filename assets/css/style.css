@@ -76,7 +76,7 @@
    */
 
   /* font-family */
-  --ff-poppins: 'Poppins', sans-serif;
+  --ff-poppins: 'Poppins', system-ui, sans-serif;
 
   /* font-size */
   --fs-1: 24px;
@@ -204,10 +204,9 @@ article {
 
 article { display: none; }
 
-article.active {
-  display: block;
-  animation: fade 0.5s ease backwards;
-}
+article.active { display: block; }
+
+article.active:not(.about) { animation: fade 0.5s ease backwards; }
 
 @keyframes fade {
   0% { opacity: 0; }

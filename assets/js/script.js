@@ -5,6 +5,7 @@
   const avatarImg = document.querySelector("[data-profile-avatar]");
   if (!avatarImg) return;
 
+  const aboutPage = avatarImg.closest("[data-page]");
   const avatarImages = [
     "./assets/images/men/avatar-1.png",
     "./assets/images/men/avator- (4).png",
@@ -18,12 +19,13 @@
   ];
   let lastIndex = -1;
   function setRandomAvatar() {
+    if (document.hidden || !aboutPage.classList.contains("active")) return;
+
     let index;
     do { index = Math.floor(Math.random() * avatarImages.length); } while (index === lastIndex);
     lastIndex = index;
     avatarImg.src = avatarImages[index];
   }
-  setRandomAvatar();
   setInterval(setRandomAvatar, 5000);
 })();
 
@@ -470,10 +472,22 @@ async function loadFeedbackData({
   }
 }
 
-// Preload feedback while visitors browse other sections.
-setTimeout(() => {
-  void loadFeedbackData({ showLoading: false });
-}, 0);
+const collaboration = document.getElementById("collaborationTestimonials");
+if (collaboration) {
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        void loadFeedbackData({ showLoading: false });
+      }
+    }, { rootMargin: "250px" });
+    observer.observe(collaboration);
+  } else {
+    window.addEventListener("load", () => {
+      void loadFeedbackData({ showLoading: false });
+    }, { once: true });
+  }
+}
 
 const feedbackAvatars = {
   men: [
