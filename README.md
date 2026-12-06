@@ -10,7 +10,7 @@ Live site: [tejaadusumilli21.github.io/me](https://tejaadusumilli21.github.io/me
 
 | Page | Description |
 |------|-------------|
-| **About** | Bio, key skills, collaboration testimonials, and Salesforce certifications |
+| **About** | Professional profile, Salesforce project contributions, technical expertise, recognition, testimonials, and certifications |
 | **Resume** | Education history, work experience (2019–Present), skill progress bars, and PDF download |
 | **Blog** | Links to external blog at [salesforceforward.blogspot.com](https://salesforceforward.blogspot.com/) |
 | **Contact Me** | Contact form with name, email, phone, and comments |
