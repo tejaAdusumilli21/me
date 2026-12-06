@@ -187,6 +187,10 @@ navigationLinks.forEach((link) => {
   });
 });
 
+if (window.location.hash === "#salesforce-crew") {
+  document.querySelector('[data-nav-link="salesforce-crew"]')?.click();
+}
+
 // ======================
 // Feedback API Configuration
 // ======================

@@ -2256,13 +2256,8 @@ textarea.form-input::-webkit-resizer { display: none; }
   #SALESFORCE MASCOTS
 \*-----------------------------------*/
 
-.sf-mascots {
-  margin-block-start: 30px;
-}
-
-.sf-mascots-title {
-  color: var(--white-2);
-  margin-block-end: 6px;
+@media (min-width: 1024px) and (max-width: 1249px) {
+  .salesforce-crew { padding-top: 76px; }
 }
 
 .sf-mascots-subtitle {
@@ -2306,7 +2301,7 @@ textarea.form-input::-webkit-resizer { display: none; }
   opacity: 1;
 }
 
-.sf-mascot-card:hover {
+.sf-mascot-card:is(:hover, :focus-visible) {
   border-color: var(--orange-yellow-crayola);
   transform: translateY(-4px);
   box-shadow: var(--shadow-2);
