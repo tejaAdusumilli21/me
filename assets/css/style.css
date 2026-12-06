@@ -669,6 +669,31 @@ main {
   .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+.case-study-list { align-items: start; }
+
+.case-study-details {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--jet);
+}
+
+.case-study-details summary {
+  color: var(--orange-yellow-crayola);
+  cursor: pointer;
+}
+
+.case-study-details summary:focus-visible {
+  outline: 2px solid var(--orange-yellow-crayola);
+  outline-offset: 4px;
+}
+
+.case-study-step {
+  padding: 4px 8px;
+  color: var(--light-gray);
+  border: 1px solid var(--jet);
+  border-radius: 6px;
+}
+
 
 
 
