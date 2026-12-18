@@ -29,18 +29,7 @@
   ];
 
   const snippets = [
-    {
-      title: "Bulk-safe Account query",
-      category: "Apex",
-      description: "Query a collection of IDs in one operation. User mode enforces data access.",
-      code: [
-        "public with sharing class AccountReader {",
-        "  public static List<Account> read(Set<Id> ids) {",
-        "    return [SELECT Id, Name FROM Account WHERE Id IN :ids WITH USER_MODE];",
-        "  }",
-        "}"
-      ].join("\n")
-    },
+    { ...apexLibrary[0], category: "Apex" },
     {
       title: "Parent-to-child property",
       category: "LWC",
@@ -438,6 +427,7 @@
     actions.append(action, status);
     action.addEventListener("click", () => copy(item.code, status));
     card.append(create("p", item.description));
+    if (item.pages) card.append(create("p", item.context + " · Guide " + item.pages, "snippet-source"));
     if (item.round) {
       const answer = create("details");
       answer.append(create("summary", "Answer"), code, create("p", item.note), actions);
@@ -465,45 +455,61 @@
       addOption(category, label, label);
     }
 
-    const soql = name === "snippet" && document.getElementById("soql-tools");
-    const topic = document.getElementById("soql-topic");
-    const search = document.getElementById("soql-search");
-    if (soql) {
-      addOption(topic, "", "All topics");
-      for (const label of new Set(soqlLibrary.map(item => item.topic))) {
-        addOption(topic, label, label);
+    const libraries = name === "snippet" ? { Apex: apexLibrary, SOQL: soqlLibrary } : {};
+    const filters = document.getElementById("snippet-tools");
+    const topic = document.getElementById("snippet-topic");
+    const search = document.getElementById("snippet-search");
+
+    function changeCategory() {
+      if (name === "snippet") {
+        const library = libraries[category.value];
+        filters.hidden = !library;
+        document.getElementById("apex-source").hidden = category.value !== "Apex";
+        if (library) {
+          search.value = "";
+          search.placeholder = category.value === "Apex"
+            ? "Try Queueable, DML or callouts"
+            : "Try HAVING, Owner or duplicate emails";
+          topic.replaceChildren();
+          addOption(topic, "", "All topics");
+          for (const label of new Set(library.map(item => item.topic))) {
+            addOption(topic, label, label);
+          }
+        }
       }
+      render();
+    }
+
+    if (name === "snippet") {
       topic.addEventListener("change", render);
       search.addEventListener("input", render);
     }
 
     function render() {
-      const browsing = soql && category.value === "SOQL";
-      if (soql) soql.hidden = !browsing;
+      const library = libraries[category.value];
       let matches = category.value
         ? items.filter(item => item.category === category.value)
         : items;
-      if (browsing) {
+      if (library) {
         const query = search.value.trim().toLowerCase();
-        matches = soqlLibrary.filter(item =>
+        matches = library.filter(item =>
           (!topic.value || item.topic === topic.value) &&
-          [item.title, item.description, item.code, item.note, item.topic, item.round]
+          [item.title, item.description, item.code, item.note, item.topic, item.round, item.context]
             .join(" ").toLowerCase().includes(query)
         );
-        document.getElementById("soql-count").textContent = matches.length
+        document.getElementById("snippet-count").textContent = matches.length
           ? matches.length + (matches.length === 1 ? " example" : " examples")
           : "No matches. Try another topic or search term.";
       }
       list.replaceChildren(...matches.map(item => {
         const card = create("li");
-        card.append(create("span", item.round || item.topic || item.category, "resource-category"), create("h3", item.title, "h4"));
+        card.append(create("span", item.category || item.round || item.topic, "resource-category"), create("h3", item.title, "h4"));
         renderContent(card, item);
-        if (soql && !browsing && item.category === "SOQL") {
-          const browse = button("Browse all SOQL examples");
+        if (libraries[item.category]) {
+          const browse = button("Browse all " + item.category + " examples");
           browse.addEventListener("click", () => {
-            category.value = "SOQL";
-            topic.value = search.value = "";
-            render();
+            category.value = item.category;
+            changeCategory();
             topic.focus();
           });
           card.querySelector(".resource-actions").append(browse);
@@ -512,8 +518,8 @@
       }));
     }
 
-    category.addEventListener("change", render);
-    render();
+    category.addEventListener("change", changeCategory);
+    changeCategory();
   }
 
   initToolkit();
