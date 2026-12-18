@@ -1041,6 +1041,13 @@ Case and work order to there field support team.
         </header>
 
         <label class="resource-category-filter">Category <select id="resource-snippet-category"></select></label>
+        <div id="soql-tools" hidden>
+          <div class="soql-filters">
+            <label>Topic <select id="soql-topic"></select></label>
+            <label>Search SOQL <input id="soql-search" type="search" placeholder="Try HAVING, Owner or duplicate emails"></label>
+          </div>
+          <p id="soql-count" role="status"></p>
+        </div>
         <ul class="resource-grid" id="resource-snippets"></ul>
       </article>
 
@@ -1635,6 +1642,7 @@ Case and work order to there field support team.
     - custom js link
   -->
   <script src="./assets/js/script.js" defer></script>
+  <script src="./assets/js/soql.js" defer></script>
   <script src="./assets/js/resources.js" defer></script>
   <script src="./assets/js/vanilla-tilt.js" defer></script>
   <script src="./assets/js/quiz.js" defer></script>

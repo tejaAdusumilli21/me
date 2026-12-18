@@ -437,7 +437,14 @@
     const actions = create("div", "", "resource-actions");
     actions.append(action, status);
     action.addEventListener("click", () => copy(item.code, status));
-    card.append(create("p", item.description), code, actions);
+    card.append(create("p", item.description));
+    if (item.round) {
+      const answer = create("details");
+      answer.append(create("summary", "Answer"), code, create("p", item.note), actions);
+      card.append(answer);
+    } else {
+      card.append(code, actions);
+    }
   }
 
   function errorCard(card, item) {
@@ -458,14 +465,49 @@
       addOption(category, label, label);
     }
 
+    const soql = name === "snippet" && document.getElementById("soql-tools");
+    const topic = document.getElementById("soql-topic");
+    const search = document.getElementById("soql-search");
+    if (soql) {
+      addOption(topic, "", "All topics");
+      for (const label of new Set(soqlLibrary.map(item => item.topic))) {
+        addOption(topic, label, label);
+      }
+      topic.addEventListener("change", render);
+      search.addEventListener("input", render);
+    }
+
     function render() {
-      const matches = category.value
+      const browsing = soql && category.value === "SOQL";
+      if (soql) soql.hidden = !browsing;
+      let matches = category.value
         ? items.filter(item => item.category === category.value)
         : items;
+      if (browsing) {
+        const query = search.value.trim().toLowerCase();
+        matches = soqlLibrary.filter(item =>
+          (!topic.value || item.topic === topic.value) &&
+          [item.title, item.description, item.code, item.note, item.topic, item.round]
+            .join(" ").toLowerCase().includes(query)
+        );
+        document.getElementById("soql-count").textContent = matches.length
+          ? matches.length + (matches.length === 1 ? " example" : " examples")
+          : "No matches. Try another topic or search term.";
+      }
       list.replaceChildren(...matches.map(item => {
         const card = create("li");
-        card.append(create("span", item.category, "resource-category"), create("h3", item.title, "h4"));
+        card.append(create("span", item.round || item.topic || item.category, "resource-category"), create("h3", item.title, "h4"));
         renderContent(card, item);
+        if (soql && !browsing && item.category === "SOQL") {
+          const browse = button("Browse all SOQL examples");
+          browse.addEventListener("click", () => {
+            category.value = "SOQL";
+            topic.value = search.value = "";
+            render();
+            topic.focus();
+          });
+          card.querySelector(".resource-actions").append(browse);
+        }
         return card;
       }));
     }

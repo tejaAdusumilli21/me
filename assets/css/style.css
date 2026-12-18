@@ -436,6 +436,21 @@ main {
   line-height: 1.6;
 }
 
+
+.soql-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 12px;
+}
+
+#soql-count { margin: 12px 0 16px; }
+#resource-snippets summary {
+  color: var(--orange-yellow-crayola);
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.resources #soql-search,
 .resources select,
 .resources textarea {
   display: block;
