@@ -4,6 +4,18 @@ A personal portfolio website for **Teja Adusumilli**, Salesforce Developer & Ful
 
 Live site: [tejaadusumilli.dev](https://tejaadusumilli.dev/)
 
+## Hostinger deployment
+
+Place the site's files directly in the domain's document root (usually `public_html/`).
+The root should contain the file `index.html`, the folder `assets/`, the other HTML pages,
+and the hidden file `.htaccess`. If `index.html` is currently a folder, back it up outside
+the document root and deploy its contents at the root instead.
+
+Remove any Hostinger redirect from `/` to `/index.html/`. Merge the repository's
+`.htaccess` rules with any existing rules, preserving unrelated settings.
+Purge the Hostinger cache and check in a private browser window. The root should
+return 200, and both `/index.html` and `/index.html/` should redirect to `/`.
+
 ---
 
 ## Pages

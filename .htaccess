@@ -1,0 +1,6 @@
+DirectoryIndex index.html
+RewriteEngine On
+
+# Only redirect explicit requests, so serving index.html for / cannot loop.
+RewriteCond %{THE_REQUEST} \s/+index\.html/?[?\s]
+RewriteRule ^index\.html/?$ / [R=301,L]
