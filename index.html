@@ -18,6 +18,14 @@
     if (window.location.hostname === 'tejaadusumilli21.github.io') {
       const path = window.location.pathname.replace(/^\/me(?=\/|$)/, '').replace(/^\/index\.html\/?$/, '/') || '/';
       window.location.replace('https://tejaadusumilli.dev' + path + window.location.search + window.location.hash);
+    } else if (location.hostname === 'tejaadusumilli.dev' &&
+               /^\/index\.html(?:\/(?:index\.html)?)?$/.test(location.pathname)) {
+      // Hostinger currently serves the entire site under /index.html/.
+      // Keep relative links and fetches there without requesting / again.
+      const base = document.createElement('base');
+      base.href = new URL('.', location.href).href;
+      document.head.appendChild(base);
+      history.replaceState(history.state, '', '/' + location.search + location.hash);
     }
   </script>
 
